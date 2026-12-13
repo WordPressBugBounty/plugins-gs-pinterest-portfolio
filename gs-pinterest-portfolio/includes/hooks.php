@@ -2,6 +2,9 @@
 
 namespace GSPIN;
 
+// if direct access than exit the file.
+defined('ABSPATH') || exit;
+
 class Hooks {
 
     /**
@@ -36,7 +39,8 @@ class Hooks {
         if (get_option('gspin_activation_redirect', false)) {
             delete_option('gspin_activation_redirect');
             if(!isset($_GET['activate-multi'])) {
-                wp_redirect("admin.php?page=gs-pinterest-plugins-help");
+                wp_safe_redirect( admin_url( 'admin.php?page=gs-pinterest-plugins-help' ) );
+                exit;
             }
         }
     }

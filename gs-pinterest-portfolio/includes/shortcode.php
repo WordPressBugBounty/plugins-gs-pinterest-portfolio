@@ -34,15 +34,26 @@ class Shortcode {
 	 */
 	public function pinterest_shortcode($atts) {
 
+		// The ID ends up in HTML attributes, CSS selectors and transient keys:
+		// shortcode IDs are numbers and preview keys are slugs, so nothing else is kept.
+		$atts['id'] = isset( $atts['id'] ) && is_scalar( $atts['id'] ) ? sanitize_key( (string) $atts['id'] ) : '';
+
 		if ( empty($atts['id']) ) {
 			return __('No shortcode ID found', 'gs-pinterest');
 		}
 
-		$shortcode_id = sanitize_key( $atts['id'] );
-		$is_preview   = !empty( $atts['preview'] );
+		$shortcode_id = $atts['id'];
+
+		// preview="yes" loads the builder's unsaved settings, so only builder users get it.
+		$is_preview   = !empty( $atts['preview'] ) && current_user_can( 'manage_options' );
 
 
 		$settings = (array) $this->get_shortcode_settings( $shortcode_id, $is_preview );
+
+		// Unknown shortcode ID or expired preview: render nothing.
+		if ( empty( $settings ) ) {
+			return '';
+		}
 
 		// By default force mode
 		$force_asset_load = true;
@@ -104,12 +115,18 @@ class Shortcode {
 
 		printf('<div id="gs_pin_area_%s" class="gs_pin_area %s" data-gutter="%s">', esc_attr( $atts['id'] ), esc_attr( $theme ), esc_attr( $settings['gutter'] ) );
 
+		$template = '';
+
 		if ($theme === 'gs_pin_theme1') {
 			$template = 'gs_pinterest_structure_one.php';
 		}
 
 		if ($theme === 'gs_pin_theme_two') {
 			$template = 'gs_pinterest_structure_two_free.php';
+		}
+
+		if ( empty( $template ) ) {
+			$template = 'gs_pinterest_structure_one.php';
 		}
 
 		if ( plugin()->helpers->is_pro_active() ) {
@@ -146,11 +163,11 @@ class Shortcode {
 			
 			// Shortcode Custom CSS
 			$css = gsPinterestGenerator()->get_shortcode_custom_css( $settings );
-			if ( !empty($css) ) printf( "<style>%s</style>" , minimize_css_simple($css) );
+			if ( !empty($css) ) printf( "<style>%s</style>" , wp_strip_all_tags( minimize_css_simple($css) ) );
 			
 			// Prefs Custom CSS
 			$css = gsPinterestGenerator()->get_prefs_custom_css();
-			if ( !empty($css) ) printf( "<style>%s</style>" , minimize_css_simple($css) );
+			if ( !empty($css) ) printf( "<style>%s</style>" , wp_strip_all_tags( minimize_css_simple($css) ) );
 
 		}
 
@@ -161,9 +178,16 @@ class Shortcode {
 
 		$default_settings = array_merge( ['id' => $id, 'is_preview' => $is_preview], plugin()->builder->get_shortcode_default_settings() );
 
-		if ( $is_preview ) return shortcode_atts( $default_settings, get_transient($id) );
+		if ( $is_preview ) {
+			// Only builder preview keys, so no other transient can be read.
+			$preview_settings = Builder::is_valid_preview_key( $id ) ? get_transient( $id ) : false;
+			if ( empty( $preview_settings ) || ! is_array( $preview_settings ) ) return [];
+			return shortcode_atts( $default_settings, plugin()->builder->validate_shortcode_settings( $preview_settings ) );
+		}
 
-		$shortcode = plugin()->builder->_get_shortcode($id);
+		$shortcode = plugin()->builder->_get_shortcode( absint( $id ) );
+
+		if ( empty( $shortcode ) || ! is_array( $shortcode ) ) return [];
 
 		return shortcode_atts( $default_settings, (array) $shortcode['shortcode_settings'] );
 
@@ -203,8 +227,8 @@ class Shortcode {
 			wp_is_mobile() ? ' gs-pin--mobile' : '',
 			sanitize_key( $atts['auto_play'] ) === 'on' ? ' gs-pin--autoplay' : '',
 			is_numeric( $width ) ? 'min-width:160px;max-width:' . absint( $width ) . 'px;' : '',
-			sanitize_text_field( $pin_width ),
-			sanitize_url( $atts['pin_link'] )
+			esc_attr( $pin_width ),
+			esc_url( $atts['pin_link'] )
 		);
 
 		add_action( 'wp_footer', [ $this, 'add_pinterest_script' ] );
@@ -222,7 +246,7 @@ class Shortcode {
 		wp_enqueue_script('jquery');
 		wp_enqueue_script('pinterest-pinit-js');
 		
-		echo '<script async defer src="' . GSPIN_PLUGIN_URI . '/assets/js/gspin-widget.custom.js"></script>';
+		echo '<script async defer src="' . esc_url( GSPIN_PLUGIN_URI . '/assets/js/gspin-widget.custom.js' ) . '"></script>';
 
 		echo '<style>.gs-pin-widget-area.gs-pin--autoplay.gs-pin--playing [data-pin-log="embed_story_play"] {display: none !important;}.gs-pin-widget-area.gs-pin--mobile [data-pin-log="embed_story_pause"] {display: none !important;}';
 
@@ -259,9 +283,9 @@ class Shortcode {
 		$output = '';
 		$output .= '<div class="pin-follow-widget-area">';
 		$output .= sprintf(
-			'<a data-pin-do="buttonFollow" href="https://www.pinterest.com/%s/">%s</a>',
-			$pin_user,
-			$follow_lebel
+			'<a data-pin-do="buttonFollow" href="%s">%s</a>',
+			esc_url( 'https://www.pinterest.com/' . $pin_user . '/' ),
+			esc_html( $follow_lebel )
 		);
 		$output .= '</div>';
 		return $output;

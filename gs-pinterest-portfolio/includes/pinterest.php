@@ -47,6 +47,10 @@ class Pinterest {
     }
 
     public function get_pinterest_response($username, $board = '', $query_args = []) {
+        // Encode each path part, so a username or board can't point the request at another endpoint.
+        $username = rawurlencode( Builder::sanitize_pinterest_slug( $username ) );
+        $board    = rawurlencode( Builder::sanitize_pinterest_slug( $board ) );
+
         if (empty($board)) {
             $url = sprintf('https://api.pinterest.com/v3/pidgets/users/%s/pins/', $username);
         } else {

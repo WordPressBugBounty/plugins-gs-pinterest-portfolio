@@ -13,7 +13,7 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: ../includes/admin.php:28, ../includes/admin.php:29, ../includes/integrations/integration-divi.php:103, ../includes/integrations/integration-elementor.php:141, ../includes/integrations/integration-wpb-vc.php:36, ../includes/integrations/beaver/beaver-widget-pin.php:11
+#: ../includes/admin.php:28, ../includes/admin.php:29, ../includes/integrations/integration-divi.php:103, ../includes/integrations/integration-elementor.php:141, ../includes/integrations/integration-wpb-vc.php:36, ../includes/integrations/beaver/beaver-widget-pin.php:13
 msgid "GS Pinterest"
 msgstr ""
 
@@ -65,11 +65,11 @@ msgstr ""
 msgid "Fifteen Days"
 msgstr ""
 
-#: ../includes/shortcode.php:38
+#: ../includes/shortcode.php:42
 msgid "No shortcode ID found"
 msgstr ""
 
-#: ../includes/shortcode.php:96
+#: ../includes/shortcode.php:107
 msgid "Pinterest username is invalid or empty"
 msgstr ""
 
@@ -81,7 +81,7 @@ msgstr ""
 msgid "Tab 1"
 msgstr ""
 
-#: ../includes/integrations/integration-beaver.php:41, ../includes/shortcode-builder/builder.php:1013
+#: ../includes/integrations/integration-beaver.php:41, ../includes/shortcode-builder/builder.php:1107
 msgid "Shortcode"
 msgstr ""
 
@@ -105,7 +105,7 @@ msgstr ""
 msgid "Edit this shortcode"
 msgstr ""
 
-#: ../includes/integrations/integration-elementor.php:182, ../includes/integrations/integration-gutenberg.php:44, ../includes/integrations/integration-wpb-vc.php:115, ../includes/shortcode-builder/builder.php:1021
+#: ../includes/integrations/integration-elementor.php:182, ../includes/integrations/integration-gutenberg.php:44, ../includes/integrations/integration-wpb-vc.php:115, ../includes/shortcode-builder/builder.php:1115
 msgid "Edit"
 msgstr ""
 
@@ -121,533 +121,533 @@ msgstr ""
 msgid "GS Pinterest: Please select a shortcode"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:180, ../includes/shortcode-builder/builder.php:399, ../includes/shortcode-builder/builder.php:408
-msgid "Shortcode ID missing"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:211
-msgid "No shortcode found"
-msgstr ""
-
-#: ../includes/shortcode-builder/builder.php:292, ../includes/shortcode-builder/builder.php:330, ../includes/shortcode-builder/builder.php:394, ../includes/shortcode-builder/builder.php:463, ../includes/shortcode-builder/builder.php:511, ../includes/widgets/widgets.php:118
+#: ../includes/shortcode-builder/builder.php:32, ../includes/shortcode-builder/builder.php:318, ../includes/shortcode-builder/builder.php:400, ../includes/shortcode-builder/builder.php:464, ../includes/shortcode-builder/builder.php:533, ../includes/shortcode-builder/builder.php:581, ../includes/shortcode-builder/builder.php:891, ../includes/shortcode-builder/builder.php:906, ../includes/widgets/widgets.php:118
 msgid "Unauthorised Request"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:298
+#: ../includes/shortcode-builder/builder.php:204, ../includes/shortcode-builder/builder.php:469, ../includes/shortcode-builder/builder.php:478
+msgid "Shortcode ID missing"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:235
+msgid "No shortcode found"
+msgstr ""
+
+#: ../includes/shortcode-builder/builder.php:325
 msgid "No temp key provided"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:299
+#: ../includes/shortcode-builder/builder.php:326
 msgid "No temp settings provided"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:305
+#: ../includes/shortcode-builder/builder.php:332
 msgid "Temp data saved"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:336
+#: ../includes/shortcode-builder/builder.php:406
 msgid "No shortcode ids provided"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:361
+#: ../includes/shortcode-builder/builder.php:431
 msgid "Shortcode has been deleted"
 msgid_plural "Shortcodes have been deleted"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../includes/shortcode-builder/builder.php:414
+#: ../includes/shortcode-builder/builder.php:484
 msgid "No shortcode found to update"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:434
+#: ../includes/shortcode-builder/builder.php:504
 msgid "Database Error: %1$s"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:448
+#: ../includes/shortcode-builder/builder.php:518
 msgid "Shortcode updated"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:466
+#: ../includes/shortcode-builder/builder.php:536
 msgid "Untitled"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:470
+#: ../includes/shortcode-builder/builder.php:540
 msgid "Please configure the settings properly"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:498
+#: ../includes/shortcode-builder/builder.php:568
 msgid "Shortcode created successfully"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:517
+#: ../includes/shortcode-builder/builder.php:587
 msgid "Clone Id not provided"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:523
+#: ../includes/shortcode-builder/builder.php:593
 msgid "No shortcode found to clone."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:527
+#: ../includes/shortcode-builder/builder.php:597
 msgid "- Cloned"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:556
+#: ../includes/shortcode-builder/builder.php:626
 msgid "Shortcode cloned successfully"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:581
+#: ../includes/shortcode-builder/builder.php:653
 msgid "Theme (Pins)"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:585
+#: ../includes/shortcode-builder/builder.php:657
 msgid "Theme (Board)"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:592
+#: ../includes/shortcode-builder/builder.php:664
 msgid "Theme 2 (Pin Links - PRO)"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:596
+#: ../includes/shortcode-builder/builder.php:668
 msgid "Theme 3 (Hover - PRO)"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:600
+#: ../includes/shortcode-builder/builder.php:672
 msgid "Theme 4 (Popup - PRO)"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:604
+#: ../includes/shortcode-builder/builder.php:676
 msgid "Theme 5 (Grayscale - PRO)"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:608
+#: ../includes/shortcode-builder/builder.php:680
 msgid "User Profile (PRO)"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:635
+#: ../includes/shortcode-builder/builder.php:707
 msgid "Pin Links theme is part of Pro."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:636
+#: ../includes/shortcode-builder/builder.php:708
 msgid "Add a link to every pin, so your pins send visitors where you want them."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:637
+#: ../includes/shortcode-builder/builder.php:709
 msgid "Unlock Pin Links theme"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:640
+#: ../includes/shortcode-builder/builder.php:712
 msgid "Hover theme is part of Pro."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:641
+#: ../includes/shortcode-builder/builder.php:713
 msgid "Show pin details only when visitors hover, for a cleaner grid."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:642
+#: ../includes/shortcode-builder/builder.php:714
 msgid "Unlock Hover theme"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:645
+#: ../includes/shortcode-builder/builder.php:717
 msgid "Popup theme is part of Pro."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:646
+#: ../includes/shortcode-builder/builder.php:718
 msgid "Let visitors open pins in a lightbox on your site instead of leaving for Pinterest."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:647
+#: ../includes/shortcode-builder/builder.php:719
 msgid "Unlock Popup theme"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:650
+#: ../includes/shortcode-builder/builder.php:722
 msgid "Grayscale theme is part of Pro."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:651
+#: ../includes/shortcode-builder/builder.php:723
 msgid "Show pins in black and white that turn to color on hover, to match a minimal design."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:652
+#: ../includes/shortcode-builder/builder.php:724
 msgid "Unlock Grayscale theme"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:655
+#: ../includes/shortcode-builder/builder.php:727
 msgid "User Profile theme is part of Pro."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:656
+#: ../includes/shortcode-builder/builder.php:728
 msgid "Show your Pinterest profile header above your pins."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:657
+#: ../includes/shortcode-builder/builder.php:729
 msgid "Unlock User Profile theme"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:678
+#: ../includes/shortcode-builder/builder.php:750
 msgid "New Tab"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:682
+#: ../includes/shortcode-builder/builder.php:754
 msgid "Same Window"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:720
+#: ../includes/shortcode-builder/builder.php:792
 msgid "1 Column"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:724
+#: ../includes/shortcode-builder/builder.php:796
 msgid "2 Columns"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:728
+#: ../includes/shortcode-builder/builder.php:800
 msgid "3 Columns"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:732
+#: ../includes/shortcode-builder/builder.php:804
 msgid "4 Columns"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:736
+#: ../includes/shortcode-builder/builder.php:808
 msgid "5 Columns"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:740
+#: ../includes/shortcode-builder/builder.php:812
 msgid "6 Columns"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:766
+#: ../includes/shortcode-builder/builder.php:838
 msgid "DESC"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:770
+#: ../includes/shortcode-builder/builder.php:842
 msgid "ASC"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:817
+#: ../includes/shortcode-builder/builder.php:895
 msgid "No preference provided"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:851
+#: ../includes/shortcode-builder/builder.php:933
 msgid "1 Day"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:855
+#: ../includes/shortcode-builder/builder.php:937
 msgid "7 Days"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:859
+#: ../includes/shortcode-builder/builder.php:941
 msgid "15 Days"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:863
+#: ../includes/shortcode-builder/builder.php:945
 msgid "Never"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:917
+#: ../includes/shortcode-builder/builder.php:999
 msgid "Preference saved"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:962
+#: ../includes/shortcode-builder/builder.php:1056
 msgid "Username"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:963
+#: ../includes/shortcode-builder/builder.php:1057
 msgid "Your Pinterest username, the part after pinterest.com/ in your profile link."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:964
+#: ../includes/shortcode-builder/builder.php:1058
 msgid "Board Name"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:965
+#: ../includes/shortcode-builder/builder.php:1059
 msgid "Show pins from one board. Use the board name from its link, such as my-board. Leave empty to show pins from the whole profile. Required for Theme (Board)."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:966
+#: ../includes/shortcode-builder/builder.php:1060
 msgid "Number of Pins"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:967
+#: ../includes/shortcode-builder/builder.php:1061
 msgid "How many pins to show. The default is 20, and up to 250 can be loaded."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:968
+#: ../includes/shortcode-builder/builder.php:1062
 msgid "Theme"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:969
+#: ../includes/shortcode-builder/builder.php:1063
 msgid "Choose how your pins are displayed. Themes marked PRO need GS Pinterest Portfolio Pro."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:970
+#: ../includes/shortcode-builder/builder.php:1064
 msgid "Pins Link Target"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:971
+#: ../includes/shortcode-builder/builder.php:1065
 msgid "Choose whether pin links open in a new tab or the same window. Works with Pro themes."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:972
+#: ../includes/shortcode-builder/builder.php:1066
 msgid "Pin Title"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:973
+#: ../includes/shortcode-builder/builder.php:1067
 msgid "Show the title of each pin. Works with Pro themes."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:974
+#: ../includes/shortcode-builder/builder.php:1068
 msgid "Gutter"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:975
+#: ../includes/shortcode-builder/builder.php:1069
 msgid "Space between pins in pixels. The default is 10."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:976
+#: ../includes/shortcode-builder/builder.php:1070
 msgid "Board Width (px)"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:977
+#: ../includes/shortcode-builder/builder.php:1071
 msgid "Width of the board in pixels, 130 or more. Leave empty to fit the available space."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:978
+#: ../includes/shortcode-builder/builder.php:1072
 msgid "Scale Height (px)"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:979
+#: ../includes/shortcode-builder/builder.php:1073
 msgid "Height of the board in pixels, 60 or more."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:980
+#: ../includes/shortcode-builder/builder.php:1074
 msgid "Scale Width (px)"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:981
+#: ../includes/shortcode-builder/builder.php:1075
 msgid "Width of each pin image in the board in pixels, 60 or more."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:983
+#: ../includes/shortcode-builder/builder.php:1077
 msgid "Custom CSS"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:984
+#: ../includes/shortcode-builder/builder.php:1078
 msgid "Add your own CSS to change how the plugin looks on your site."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:985
+#: ../includes/shortcode-builder/builder.php:1079
 msgid "Preference"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:986
+#: ../includes/shortcode-builder/builder.php:1080
 msgid "Sync Interval"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:987
+#: ../includes/shortcode-builder/builder.php:1081
 msgid "How often pins update automatically from Pinterest. Choose Never to update them only from the Tools page."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:989
+#: ../includes/shortcode-builder/builder.php:1083
 msgid "Desktop Columns"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:990
+#: ../includes/shortcode-builder/builder.php:1084
 msgid "How many pins to show per row on desktop screens."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:991
+#: ../includes/shortcode-builder/builder.php:1085
 msgid "Tablet Columns"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:992
+#: ../includes/shortcode-builder/builder.php:1086
 msgid "How many pins to show per row on tablets."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:993
+#: ../includes/shortcode-builder/builder.php:1087
 msgid "Portrait Mobile Columns"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:994
+#: ../includes/shortcode-builder/builder.php:1088
 msgid "How many pins to show per row on large phones held upright."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:995
+#: ../includes/shortcode-builder/builder.php:1089
 msgid "Mobile Columns"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:996
+#: ../includes/shortcode-builder/builder.php:1090
 msgid "How many pins to show per row on small phones."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:998
+#: ../includes/shortcode-builder/builder.php:1092
 msgid "Hide Repin Button"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:999
+#: ../includes/shortcode-builder/builder.php:1093
 msgid "Hide the Pinterest Save button on pins shown in widgets."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1000
+#: ../includes/shortcode-builder/builder.php:1094
 msgid "Disable Lazy Load"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1001
+#: ../includes/shortcode-builder/builder.php:1095
 msgid "Stop lazy load plugins from delaying your pin images."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1002
+#: ../includes/shortcode-builder/builder.php:1096
 msgid "Lazy Load Class"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1003
+#: ../includes/shortcode-builder/builder.php:1097
 msgid "CSS class added to pin images so your lazy load plugin skips them. Separate multiple classes with spaces."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1004
+#: ../includes/shortcode-builder/builder.php:1098
 msgid "Save Preference"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1005
+#: ../includes/shortcode-builder/builder.php:1099
 msgid "Sync Pinterest Data"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1006
+#: ../includes/shortcode-builder/builder.php:1100
 msgid "SYNC DATA NOW"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1007
+#: ../includes/shortcode-builder/builder.php:1101
 msgid "Get the latest pins for all your shortcodes right away. Use this if new pins are not showing or images are missing."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1008
+#: ../includes/shortcode-builder/builder.php:1102
 msgid "Want to change how often pins sync automatically?"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1009
+#: ../includes/shortcode-builder/builder.php:1103
 msgid "Open Preferences"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1010
+#: ../includes/shortcode-builder/builder.php:1104
 msgid "Syncing..."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1011
+#: ../includes/shortcode-builder/builder.php:1105
 msgid "Sync failed. Please try again."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1012, ../includes/shortcode-builder/page.php:16
+#: ../includes/shortcode-builder/builder.php:1106, ../includes/shortcode-builder/page.php:17
 msgid "Shortcodes"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1014
+#: ../includes/shortcode-builder/builder.php:1108
 msgid "Copy this shortcode and paste it into any page, post or widget to show your pins."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1015
+#: ../includes/shortcode-builder/builder.php:1109
 msgid "Global settings which are going to work on the whole plugin."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1016
+#: ../includes/shortcode-builder/builder.php:1110
 msgid "All shortcodes"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1017
+#: ../includes/shortcode-builder/builder.php:1111
 msgid "Create New Shortcode"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1018
+#: ../includes/shortcode-builder/builder.php:1112
 msgid "Name"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1019
+#: ../includes/shortcode-builder/builder.php:1113
 msgid "Action"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1020
+#: ../includes/shortcode-builder/builder.php:1114
 msgid "Actions"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1022
+#: ../includes/shortcode-builder/builder.php:1116
 msgid "Clone"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1023
+#: ../includes/shortcode-builder/builder.php:1117
 msgid "Delete"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1024
+#: ../includes/shortcode-builder/builder.php:1118
 msgid "Delete All"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1025
+#: ../includes/shortcode-builder/builder.php:1119
 msgid "General Settings"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1026
+#: ../includes/shortcode-builder/builder.php:1120
 msgid "Style Settings"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1027
+#: ../includes/shortcode-builder/builder.php:1121
 msgid "Query Settings"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1028
+#: ../includes/shortcode-builder/builder.php:1122
 msgid "Shortcode Name"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1029
+#: ../includes/shortcode-builder/builder.php:1123
 msgid "A name to help you find this shortcode in your list. It is not shown on your site."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1030
+#: ../includes/shortcode-builder/builder.php:1124
 msgid "Save Shortcode"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1031
+#: ../includes/shortcode-builder/builder.php:1125
 msgid "Preview Shortcode"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1032
+#: ../includes/shortcode-builder/builder.php:1126
 msgid "Preview only. Save this theme with GS Pinterest Portfolio Pro: Popup, Hover, Pin Links, Grayscale and User Profile themes. Plans from $49/year, 7-day refund."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1033
+#: ../includes/shortcode-builder/builder.php:1127
 msgid "Your pins are shown in the default layout below."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1034
+#: ../includes/shortcode-builder/builder.php:1128
 msgid "See Pro plans"
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1035
+#: ../includes/shortcode-builder/builder.php:1129
 msgid "This theme can only be saved with Pro. Choose a free theme to save this shortcode."
 msgstr ""
 
-#: ../includes/shortcode-builder/builder.php:1074
+#: ../includes/shortcode-builder/builder.php:1168
 msgid "Shortcode Preview"
 msgstr ""
 
-#: ../includes/shortcode-builder/page.php:10
+#: ../includes/shortcode-builder/page.php:11
 msgid "GS Pinterest Portfolio"
 msgstr ""
 
-#: ../includes/shortcode-builder/page.php:17
+#: ../includes/shortcode-builder/page.php:18
 msgid "Create New"
 msgstr ""
 
-#: ../includes/shortcode-builder/page.php:18
+#: ../includes/shortcode-builder/page.php:19
 msgid "Preferences"
 msgstr ""
 
-#: ../includes/shortcode-builder/page.php:19
+#: ../includes/shortcode-builder/page.php:20
 msgid "Tools"
 msgstr ""
 
-#: ../includes/shortcode-builder/preview.php:28
+#: ../includes/shortcode-builder/preview.php:29
 msgid "Something went wrong!"
 msgstr ""
 
-#: ../includes/shortcode-builder/preview.php:29
+#: ../includes/shortcode-builder/preview.php:30
 msgid "Data not found for preview, probably it's a bug, contact with plugin author"
 msgstr ""
 
@@ -771,22 +771,22 @@ msgstr ""
 msgid "See User Profile theme"
 msgstr ""
 
-#: ../includes/integrations/beaver/beaver-widget-pin.php:12
+#: ../includes/integrations/beaver/beaver-widget-pin.php:14
 msgid "A totally awesome module!"
 msgstr ""
 
-#: ../includes/integrations/beaver/beaver-widget-pin.php:13
+#: ../includes/integrations/beaver/beaver-widget-pin.php:15
 msgid "GS Plugins"
 msgstr ""
 
-#: ../includes/integrations/beaver/beaver-widget-pin.php:14
+#: ../includes/integrations/beaver/beaver-widget-pin.php:16
 msgid "Basic"
 msgstr ""
 
-#: ../templates/gs_pinterest_structure_one.php:4
+#: ../templates/gs_pinterest_structure_one.php:5
 msgid "Theme one"
 msgstr ""
 
-#: ../templates/gs_pinterest_structure_one.php:23
+#: ../templates/gs_pinterest_structure_one.php:25
 msgid "No pins found"
 msgstr ""

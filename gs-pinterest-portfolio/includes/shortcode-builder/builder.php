@@ -10,6 +10,30 @@ class Builder {
     private $option_name = 'gspin_shortcode_prefs';
 
     /**
+     * Preview keys are made by the builder as "gspin_" plus random characters.
+     * Only such keys may be read or written as transients.
+     *
+     * @since  1.9.6
+     * @param  mixed $key Preview key.
+     * @return bool
+     */
+    public static function is_valid_preview_key( $key ) {
+        return is_string( $key ) && (bool) preg_match( '/^gspin_[a-z0-9]{1,20}$/', $key );
+    }
+
+    /**
+     * Stops an AJAX request from users who cannot manage the plugin.
+     *
+     * @since  1.9.6
+     * @return void
+     */
+    private function ajax_require_admin() {
+        if ( wp_doing_ajax() && ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( __( 'Unauthorised Request', 'gs-pinterest' ), 403 );
+        }
+    }
+
+    /**
      * Constructor of the class.
      * 
      * @since 2.0.12
@@ -221,6 +245,8 @@ class Builder {
      * @return JSON The response as json object.
      */
     public function get_shortcodes() {
+        $this->ajax_require_admin();
+
         return $this->fetch_shortcodes( null, wp_doing_ajax() );
     }
 
@@ -292,10 +318,11 @@ class Builder {
             wp_send_json_error( __('Unauthorised Request', 'gs-pinterest'), 401 );
         }
 
-        $temp_key = isset( $_POST[ 'temp_key' ] ) ? $_POST[ 'temp_key' ] : null;
-        $shortcode_settings = isset( $_POST[ 'shortcode_settings' ] ) ? $_POST[ 'shortcode_settings' ] : null;
+        $temp_key = isset( $_POST[ 'temp_key' ] ) ? sanitize_key( wp_unslash( $_POST[ 'temp_key' ] ) ) : null;
+        $shortcode_settings = isset( $_POST[ 'shortcode_settings' ] ) ? wp_unslash( $_POST[ 'shortcode_settings' ] ) : null;
         
-        if ( empty( $temp_key ) ) wp_send_json_error( __('No temp key provided', 'gs-pinterest'), 400 );
+        // Only builder preview keys, so no other transient can be overwritten.
+        if ( empty( $temp_key ) || ! self::is_valid_preview_key( $temp_key ) ) wp_send_json_error( __('No temp key provided', 'gs-pinterest'), 400 );
         if ( empty( $shortcode_settings ) ) wp_send_json_error( __('No temp settings provided', 'gs-pinterest'), 400 );
 
         $shortcode_settings = $this->validate_shortcode_settings( $shortcode_settings );
@@ -315,8 +342,51 @@ class Builder {
      * @return array Shortcode settings.
      */
     public function validate_shortcode_settings( $shortcode_settings ) {
-        $shortcode_settings = shortcode_atts( $this->get_shortcode_default_settings(), $shortcode_settings );
-        return array_map( 'sanitize_text_field', $shortcode_settings );
+        $defaults           = $this->get_shortcode_default_settings();
+        $shortcode_settings = shortcode_atts( $defaults, (array) $shortcode_settings );
+
+        // Plain values only: no arrays or objects.
+        foreach ( $shortcode_settings as $key => $value ) {
+            if ( ! is_scalar( $value ) ) $shortcode_settings[ $key ] = $defaults[ $key ];
+        }
+
+        $shortcode_settings = array_map( 'sanitize_text_field', $shortcode_settings );
+
+        // Values end up in HTML attributes, CSS, template names and Pinterest URLs, so keep only known values.
+        $themes  = [ 'gs_pin_theme1', 'gs_pin_theme_two', 'gs_pin_theme2', 'gs_pin_theme3', 'gs_pin_theme4', 'gs_pin_theme5', 'gs_pin_theme6' ];
+        $columns = wp_list_pluck( $this->columns(), 'value' );
+
+        if ( ! in_array( $shortcode_settings['theme'], $themes, true ) ) $shortcode_settings['theme'] = $defaults['theme'];
+        if ( ! in_array( $shortcode_settings['link_target'], [ '_blank', '_self' ], true ) ) $shortcode_settings['link_target'] = $defaults['link_target'];
+
+        foreach ( [ 'columns', 'columns_tablet', 'columns_mobile_portrait', 'columns_mobile' ] as $key ) {
+            if ( ! in_array( (string) $shortcode_settings[ $key ], $columns, true ) ) $shortcode_settings[ $key ] = $defaults[ $key ];
+        }
+
+        $shortcode_settings['userid']         = self::sanitize_pinterest_slug( $shortcode_settings['userid'] );
+        $shortcode_settings['board_name']     = self::sanitize_pinterest_slug( $shortcode_settings['board_name'] );
+        $shortcode_settings['count']          = min( 250, absint( $shortcode_settings['count'] ) ) ?: $defaults['count'];
+        $shortcode_settings['show_pin_title'] = wp_validate_boolean( $shortcode_settings['show_pin_title'] );
+
+        foreach ( [ 'gutter', 'board_width', 'pin_width', 'pin_height' ] as $key ) {
+            // Empty board width means auto, so keep it empty.
+            $shortcode_settings[ $key ] = '' === $shortcode_settings[ $key ] ? '' : (string) absint( $shortcode_settings[ $key ] );
+        }
+
+        return $shortcode_settings;
+    }
+
+    /**
+     * Keeps a Pinterest username or board name safe for URLs and HTML.
+     *
+     * @since  1.9.6
+     * @param  mixed $value Username or board name.
+     * @return string
+     */
+    public static function sanitize_pinterest_slug( $value ) {
+        $value = trim( (string) $value, " \t\n\r\0\x0B/" );
+        // No path, query or markup characters.
+        return preg_replace( '#[/\\\\?\#&%<>"\'\s]#u', '', $value );
     }
 
     /**
@@ -330,7 +400,7 @@ class Builder {
             wp_send_json_error( __( 'Unauthorised Request', 'gs-pinterest' ), 401 );
         }
 
-        $ids = isset( $_POST['ids'] ) ? $_POST['ids'] : null;
+        $ids = isset( $_POST['ids'] ) ? (array) $_POST['ids'] : null;
 
         if ( empty( $ids ) ) {
             wp_send_json_error( __( 'No shortcode ids provided', 'gs-pinterest' ), 400 );
@@ -371,11 +441,11 @@ class Builder {
     public function update_shortcode( $shortcode_id = null, $nonce = null ) {
 
         if ( ! $shortcode_id ) {
-            $shortcode_id = !empty( $_POST['id']) ? $_POST['id'] : null;
+            $shortcode_id = !empty( $_POST['id']) ? absint( $_POST['id'] ) : null;
         }
             
         if ( ! $nonce ) {
-            $nonce = $_POST['_wpnonce'] ?: null;
+            $nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : null;
         }
 
         $this->_update_shortcode( $shortcode_id, $nonce, $_POST, true );
@@ -416,7 +486,7 @@ class Builder {
         }
 
         $shortcode_name = !empty( $fields['shortcode_name'] ) ? sanitize_text_field( $fields['shortcode_name'] ) : sanitize_text_field( $_shortcode['shortcode_name'] );
-        $shortcode_settings = !empty( $fields['shortcode_settings']) ? $fields['shortcode_settings'] : $_shortcode['shortcode_settings'];
+        $shortcode_settings = !empty( $fields['shortcode_settings']) ? wp_unslash( $fields['shortcode_settings'] ) : $_shortcode['shortcode_settings'];
     
         $shortcode_settings  = $this->validate_shortcode_settings( $shortcode_settings );
         $tableName           = plugin()->db->get_shortcodes_table();
@@ -464,7 +534,7 @@ class Builder {
         }
 
         $shortcode_name     = ! empty( $_POST[ 'shortcode_name' ] ) ? sanitize_text_field( $_POST[ 'shortcode_name' ] ) : __( 'Untitled', 'gs-pinterest' );
-        $shortcode_settings = ! empty( $_POST[ 'shortcode_settings' ] ) ? $_POST[ 'shortcode_settings' ] : '';
+        $shortcode_settings = ! empty( $_POST[ 'shortcode_settings' ] ) ? wp_unslash( $_POST[ 'shortcode_settings' ] ) : '';
 
         if ( empty( $shortcode_settings ) || ! is_array( $shortcode_settings ) ) {
             wp_send_json_error( __( 'Please configure the settings properly', 'gs-pinterest' ), 206 );
@@ -565,6 +635,8 @@ class Builder {
      * @return void
      */
     public function get_shortcode() {
+        $this->ajax_require_admin();
+
         $shortcode_id = ! empty( $_GET['id']) ? absint( $_GET['id'] ) : null;
         return $this->_get_shortcode( $shortcode_id, wp_doing_ajax() );
     }
@@ -801,6 +873,8 @@ class Builder {
      * @since 2.0.12
      */
     public function get_preferences() {
+        $this->ajax_require_admin();
+
         return $this->_get_preferences( wp_doing_ajax() );
     }
 
@@ -813,16 +887,24 @@ class Builder {
 
         check_ajax_referer( '_gspin_save_shortcode_pref_gs_', '_wpnonce' );
 
-        if ( empty($_POST['prefs']) ) {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( __( 'Unauthorised Request', 'gs-pinterest' ), 403 );
+        }
+
+        if ( empty($_POST['prefs']) || ! is_array( $_POST['prefs'] ) ) {
             wp_send_json_error( __( 'No preference provided', 'gs-pinterest' ), 400 );
         }
 
-        $this->save( $_POST['prefs'], true );
+        $this->save( wp_unslash( $_POST['prefs'] ), true );
     }
 
     public function sync_pin_data() {
 
         check_ajax_referer( '_gspin_sync_data_gs_', '_wpnonce' );
+
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( __( 'Unauthorised Request', 'gs-pinterest' ), 403 );
+        }
 
         $status = plugin()->pinterest->sync_all_shortcode_pins();
 
@@ -919,7 +1001,11 @@ class Builder {
 
     public function validate( Array $settings ) {
 
+        // Only known preferences are kept.
+        $settings = array_intersect_key( $settings, $this->get_default_prefs() );
+
         foreach ( $settings as $setting_key => $setting_val ) {
+            if ( ! is_scalar( $setting_val ) ) $setting_val = '';
             switch ( $setting_key ) {
                 case 'gspin_custom_css' :
                     $settings[ $setting_key ] = wp_strip_all_tags( $setting_val );
@@ -929,6 +1015,14 @@ class Builder {
                     break;
                 case 'disable_lazy_load' :
                     $settings[ $setting_key ] = wp_validate_boolean( $setting_val );
+                    break;
+                case 'sync_interval' :
+                    $intervals = wp_list_pluck( $this->sync_interval(), 'value' );
+                    $settings[ $setting_key ] = in_array( $setting_val, $intervals, true ) ? $setting_val : 'weekly';
+                    break;
+                case 'lazy_load_class' :
+                    // A list of CSS class names.
+                    $settings[ $setting_key ] = implode( ' ', array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) $setting_val ) ) ) );
                     break;
                 default:
                 $settings[ $setting_key ] = sanitize_text_field( $setting_val );
@@ -1072,7 +1166,7 @@ class Builder {
             $post->post_date      = current_time( 'mysql' );
             $post->post_date_gmt  = current_time( 'mysql', 1 );
             $post->post_title     = __( 'Shortcode Preview', 'gs-pinterest' );
-            $post->post_content   = '[gs_pinterest preview="yes" id="' . esc_attr( sanitize_key( $_REQUEST['gspin_shortcode_preview'] ) ) . '"]';
+            $post->post_content   = '[gs_pinterest preview="yes" id="' . esc_attr( sanitize_key( wp_unslash( $_REQUEST['gspin_shortcode_preview'] ) ) ) . '"]';
             $post->post_status    = 'publish';
             $post->comment_status = 'closed';
             $post->ping_status    = 'closed';

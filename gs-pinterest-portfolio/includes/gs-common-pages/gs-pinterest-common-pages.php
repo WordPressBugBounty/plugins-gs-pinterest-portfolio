@@ -1,5 +1,7 @@
 <?php
 
+defined( 'ABSPATH' ) || exit;
+
 require_once plugin_dir_path( __FILE__ ) . 'gs-plugins-common-pages.php';
 
 new GS_Plugins_Common_Pages([

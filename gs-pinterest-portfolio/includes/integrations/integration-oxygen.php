@@ -83,7 +83,7 @@ function load_oxygen_builder_class() {
         }
         
         function render($options, $defaults, $content) {
-            echo do_shortcode( sprintf( '[gs_pinterest id="%u"]', esc_attr($options['shortcode_id']) ) );
+            echo do_shortcode( sprintf( '[gs_pinterest id="%d"]', absint( $options['shortcode_id'] ) ) );
         }
     
         function controls() {

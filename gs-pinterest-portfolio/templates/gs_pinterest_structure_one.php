@@ -2,6 +2,8 @@
 
 namespace GSPIN;
 
+defined( 'ABSPATH' ) || exit;
+
 /**
  * Template Name: Theme one
  * 

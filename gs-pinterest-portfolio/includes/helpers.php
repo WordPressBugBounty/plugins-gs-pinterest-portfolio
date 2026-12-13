@@ -131,13 +131,13 @@ class Helpers {
             $gspin_url = "http://www.pinterest.com/" . $gspin_url;
         }
         
-        $output  = '<a data-pin-do="' . $gspin_action . '"';
-        $output .= 'href="' . esc_attr( $gspin_url ) . '"';
-        $output .= ( ! empty( $gspin_scale_width ) ? 'data-pin-scale-width="' . $gspin_scale_width . '"' : '' );
-        $output .= ( ! empty( $gspin_scale_height ) ? 'data-pin-scale-height="' . $gspin_scale_height . '"' : '' );
+        $output  = '<a data-pin-do="' . esc_attr( $gspin_action ) . '" ';
+        $output .= 'href="' . esc_url( $gspin_url ) . '" ';
+        $output .= ( ! empty( $gspin_scale_width ) ? 'data-pin-scale-width="' . absint( $gspin_scale_width ) . '" ' : '' );
+        $output .= ( ! empty( $gspin_scale_height ) ? 'data-pin-scale-height="' . absint( $gspin_scale_height ) . '" ' : '' );
         // if the board_width is empty then it has been set to 'auto' so we need to leave the data-pin-board-width attribute completely out
-        $output .= ( ! empty( $gspin_board_width ) ? 'data-pin-board-width="' . $gspin_board_width . '"' : '' );
-        $output .= '>' . $gspin_label . '</a>';
+        $output .= ( ! empty( $gspin_board_width ) ? 'data-pin-board-width="' . absint( $gspin_board_width ) . '"' : '' );
+        $output .= '>' . esc_html( $gspin_label ) . '</a>';
         
         return $output;
     }
@@ -149,12 +149,12 @@ class Helpers {
      */
     public function gs_board( $gspin_url, $gspin_board_width  = 400, $gspin_scale_width  = 80, $gspin_scale_height = 320  ) {
               
-        $output  = '<a data-pin-do="embedBoard"';
-        $output .= 'href="' . esc_attr( $gspin_url ) . '"';
-        $output .= ( ! empty( $gspin_scale_width ) ? 'data-pin-scale-width="' . $gspin_scale_width . '"' : '' );
-        $output .= ( ! empty( $gspin_scale_height ) ? 'data-pin-scale-height="' . $gspin_scale_height . '"' : '' );
+        $output  = '<a data-pin-do="embedBoard" ';
+        $output .= 'href="' . esc_url( $gspin_url ) . '" ';
+        $output .= ( ! empty( $gspin_scale_width ) ? 'data-pin-scale-width="' . absint( $gspin_scale_width ) . '" ' : '' );
+        $output .= ( ! empty( $gspin_scale_height ) ? 'data-pin-scale-height="' . absint( $gspin_scale_height ) . '" ' : '' );
         // if the board_width is empty then it has been set to 'auto' so we need to leave the data-pin-board-width attribute completely out
-        $output .= ( ! empty( $gspin_board_width ) ? 'data-pin-board-width="' . $gspin_board_width . '"' : '' );
+        $output .= ( ! empty( $gspin_board_width ) ? 'data-pin-board-width="' . absint( $gspin_board_width ) . '"' : '' );
         $output .= '></a>';
         
         return $output;
@@ -219,7 +219,8 @@ class Helpers {
 
         $classes = apply_filters( 'gspin_thumnail_class', $classes );
 
-        return sprintf( '<img src="%s" alt="%s" class="%s" />', $src, $alt, implode( ' ', $classes ) );
+        // Pin descriptions and image URLs come from Pinterest, so escape them.
+        return sprintf( '<img src="%s" alt="%s" class="%s" />', esc_url( $src ), esc_attr( wp_strip_all_tags( (string) $alt ) ), esc_attr( implode( ' ', (array) $classes ) ) );
     }
 
     /**
@@ -259,7 +260,12 @@ class Helpers {
     }
 
     function is_preview() {
-        return isset( $_REQUEST['gspin_shortcode_preview'] ) && ! empty( $_REQUEST['gspin_shortcode_preview'] );
+        // Previews are for admins only. Anyone else gets the normal page.
+        if ( empty( $_REQUEST['gspin_shortcode_preview'] ) || ! is_string( $_REQUEST['gspin_shortcode_preview'] ) || ! current_user_can( 'manage_options' ) ) {
+            return false;
+        }
+
+        return Builder::is_valid_preview_key( sanitize_key( wp_unslash( $_REQUEST['gspin_shortcode_preview'] ) ) );
     }
 
 }

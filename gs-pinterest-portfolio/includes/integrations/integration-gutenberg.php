@@ -70,7 +70,7 @@ class Integration_Gutenberg {
     public function shortcodes_dynamic_render_callback( $block_attributes ) {
 
         $shortcode_id = ( ! empty($block_attributes) && ! empty($block_attributes['shortcodeID']) ) ? absint( $block_attributes['shortcodeID'] ) : $this->get_default_item();
-        return do_shortcode( sprintf( '[gs_pinterest id="%u"]', esc_attr($shortcode_id) ) );
+        return do_shortcode( sprintf( '[gs_pinterest id="%d"]', absint( $shortcode_id ) ) );
 
     }
 

@@ -1,6 +1,8 @@
 <?php 
 namespace GSPIN;
 
+defined( 'ABSPATH' ) || exit;
+
 if ( class_exists( 'FLBuilder' ) ) {
 
     class GS_Beaver_Widget extends \FLBuilderModule {

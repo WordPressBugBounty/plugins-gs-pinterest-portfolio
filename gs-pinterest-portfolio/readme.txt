@@ -3,9 +3,9 @@ Contributors: gsplugins, itszaman, samdani
 Donate link: https://www.paypal.com/donate/?hosted_button_id=K7K8YF4U3SCNQ
 Tags: pinterest, pinterest feed, pinterest board, pinterest widget, pins
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.9.5
+Stable tag: 1.9.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -165,6 +165,11 @@ The free version gives you the pins and board themes, 4 widgets, video pins and 
 10. Shortcode builder with live preview.
 
 == Changelog ==
+
+= Version 1.9.6 [13th Dec 2026] =
+* [Fixed]: Security fixes for the shortcode preview, builder requests, settings and pin output.
+* [Fixed]: Shortcode builder data and preferences are now limited to administrators.
+* [Fixed]: Pin descriptions from Pinterest are now escaped on the page.
 
 = Version 1.9.5 [4th Nov 2026] =
 * [Added]: Plugin version in the admin header.
@@ -420,6 +425,9 @@ The free version gives you the pins and board themes, 4 widgets, video pins and 
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.9.6 =
+Security release: fixes the shortcode preview, builder permissions and pin output. Please update.
 
 = 1.9.5 =
 Improves the admin panel on phones and tablets, and fixes dropdown values on Firefox.

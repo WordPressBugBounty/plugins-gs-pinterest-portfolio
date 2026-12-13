@@ -2,6 +2,8 @@
 
 namespace GSPIN;
 
+defined( 'ABSPATH' ) || exit;
+
 if ( empty( $board_name ) ) {
 	echo 'Please Provide Board Name';
 	return;

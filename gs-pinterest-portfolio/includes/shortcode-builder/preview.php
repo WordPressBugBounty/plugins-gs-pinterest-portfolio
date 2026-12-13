@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <html class="no-js" <?php language_attributes(); ?>>
 
     <head>

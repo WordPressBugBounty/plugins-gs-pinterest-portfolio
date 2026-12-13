@@ -1,13 +1,15 @@
 <?php
 
-namespace GSPLUGINS;
+namespace GSPIN;
 
 /**
  * Protect direct access
  */
 defined( 'ABSPATH' ) || exit;
 
-if ( ! class_exists('GSPLUGINS\GS_Asset_Generator_Base') ) {
+// Pinterest's own copy, in its own namespace: the shared GSPLUGINS class is loaded from whichever
+// GS plugin comes first, so older copies without these security checks could be used instead.
+if ( ! class_exists( __NAMESPACE__ . '\GS_Asset_Generator_Base' ) ) {
 
     abstract class GS_Asset_Generator_Base {
         
@@ -71,11 +73,40 @@ if ( ! class_exists('GSPLUGINS\GS_Asset_Generator_Base') ) {
                     if ( is_serialized( $data ) ) {
                         $data = PHP_VERSION_ID >= 70000 ? @unserialize( trim( $data ), [ 'allowed_classes' => false ] ) : false;
                     }
-                    if ( is_array( $data ) ) return $data;
+
+                    // Only accept data this site signed itself. Anything else (older format, or a value
+                    // a user planted as a custom field) is ignored and generated again.
+                    if ( ! is_array( $data ) || empty( $data['assets'] ) || empty( $data['sig'] ) || ! is_string( $data['sig'] ) ) return '';
+
+                    $assets = $data['assets'];
+
+                    if ( ! $this->is_plain_data( $assets ) || ! hash_equals( $this->sign_assets( $assets ), $data['sig'] ) ) return '';
+
+                    return $assets;
                 }
             }
 
             return '';
+        }
+
+        /**
+         * Signature for a generated assets array, keyed with the site's secret salts.
+         */
+        private function sign_assets( $assets ) {
+            return wp_hash( $this->get_save_key() . '|' . serialize( $assets ), 'nonce' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+        }
+
+        /**
+         * True for arrays that hold only arrays and plain values (no objects).
+         */
+        private function is_plain_data( $value ) {
+            if ( is_array( $value ) ) {
+                foreach ( $value as $item ) {
+                    if ( ! $this->is_plain_data( $item ) ) return false;
+                }
+                return true;
+            }
+            return is_scalar( $value ) || is_null( $value );
         }
 
         final public function get_current_page_id() {
@@ -192,7 +223,10 @@ if ( ! class_exists('GSPLUGINS\GS_Asset_Generator_Base') ) {
             if ( in_array( $this->main_post_id, $this->get_backward_ids() ) ) {
                 update_option( $this->get_save_option_key( $this->main_post_id ), $this->assets );
             } else {
-                update_post_meta( $this->main_post_id, $this->get_save_key(), maybe_serialize( $this->assets ) );
+                update_post_meta( $this->main_post_id, $this->get_save_key(), maybe_serialize( [
+                    'sig'    => $this->sign_assets( $this->assets ),
+                    'assets' => $this->assets,
+                ] ) );
             }
     
         }
@@ -205,7 +239,7 @@ if ( ! class_exists('GSPLUGINS\GS_Asset_Generator_Base') ) {
             }
 
             global $wpdb;
-            $ids = $wpdb->get_results( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key LIKE %s", '%' . $this->get_assets_key() . '%' ) );
+            $ids = $wpdb->get_results( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key LIKE %s", $wpdb->esc_like( $this->get_save_key() ) . '%' ) );
             if ( empty($ids) ) return;
 
             $ids = array_map( 'absint', wp_list_pluck( $ids, 'meta_id' ) );
@@ -219,7 +253,7 @@ if ( ! class_exists('GSPLUGINS\GS_Asset_Generator_Base') ) {
         final public function purge_assets_data_from_options() {
 
             global $wpdb;
-            $ids = $wpdb->get_results( $wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name LIKE %s", '%' . $this->get_assets_key() . '%' ) );
+            $ids = $wpdb->get_results( $wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $this->get_save_key() ) . '%' ) );
             if ( empty($ids) ) return;
 
             $ids = array_map( 'absint', wp_list_pluck( $ids, 'option_id' ) );

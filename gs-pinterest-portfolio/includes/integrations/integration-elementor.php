@@ -225,7 +225,7 @@ function load_elementor_widget_class() {
                     printf( '<div class="gspin-elementor-no-shortcode" style="padding:20px;background:rgba(115, 113, 124, 0.3);color:#1a1828;font-size:18px;border-radius:4px;font-weight:500;">%s</div>', __('GS Pinterest: Please select a shortcode', 'gs-pinterest') );
                 }
             } else {
-                echo do_shortcode( "[gs_pinterest id={$shortcode_id}]" );
+                echo do_shortcode( sprintf( '[gs_pinterest id="%d"]', absint( $shortcode_id ) ) );
             }
 
         }

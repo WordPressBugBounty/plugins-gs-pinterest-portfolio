@@ -1,6 +1,5 @@
 <?php
 namespace GSPIN;
-use GSPLUGINS\GS_Asset_Generator_Base;
 
 /**
  * Protect direct access
@@ -41,6 +40,9 @@ class GS_Pinterest_Asset_Generator extends GS_Asset_Generator_Base {
 	}
 
 	public function generateCustomCss( $settings, $shortCodeId ) {
+
+		// The ID goes into a CSS selector.
+		$shortCodeId = sanitize_key( (string) $shortCodeId );
 
 		ob_start();
 
@@ -117,7 +119,8 @@ class GS_Pinterest_Asset_Generator extends GS_Asset_Generator_Base {
 	}
 
 	public function get_prefs_custom_css() {
-		return minimize_css_simple( plugin()->builder->get( 'gspin_custom_css' ) );
+		// Cleaned again here: values saved by older versions were not always cleaned.
+		return minimize_css_simple( wp_strip_all_tags( (string) plugin()->builder->get( 'gspin_custom_css' ) ) );
 	}
 
 	public function enqueue_prefs_custom_css() {

@@ -1,3 +1,5 @@
 <?php
 
-echo sprintf( '[gs_pinterest id=%d]', $settings->shortcode_id );
+defined( 'ABSPATH' ) || exit;
+
+echo sprintf( '[gs_pinterest id=%d]', absint( $settings->shortcode_id ) );

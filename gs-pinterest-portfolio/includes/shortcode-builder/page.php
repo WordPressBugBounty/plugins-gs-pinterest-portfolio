@@ -1,3 +1,4 @@
+<?php defined( 'ABSPATH' ) || exit; ?>
 <div class="app-container">
 	<div class="main-container">
 		<div id="gspin-shortcode-app">
